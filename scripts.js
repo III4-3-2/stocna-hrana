@@ -148,3 +148,11 @@ document.addEventListener("dragstart", (e) => {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
 
+const aboutDialog = document.getElementById("about-dialog");
+
+aboutDialog.addEventListener("click", (e) => {
+  const r = aboutDialog.getBoundingClientRect();
+  const unutra = e.clientX >= r.left && e.clientX <= r.right &&
+    e.clientY >= r.top && e.clientY <= r.bottom;
+  if (!unutra) aboutDialog.close();
+});
