@@ -128,7 +128,7 @@
                 kvalitetnu uslugu i sve što im je potrebno za uspešno gazdinstvo.
             </p>
             <div class="btn">
-                <button>
+                <button data-open="about-dialog">
                     Saznaj više
                     <i data-lucide="arrow-right"></i>
                 </button>
@@ -231,6 +231,49 @@
             <p class="cart-total">Ukupna cena : <span id="cart-total">0 RSD</span></p>
         </div>
         <button type="button" class="cart-clear">Isprazni</button>
+    </dialog>
+
+    <dialog id="about-dialog">
+        <img src="./img/onama.png" alt="slogan" class="slogan">
+        <div class="paragraf">
+            <p>Zlatno Zrno je posvećeno kvalitetnoj stočnoj hrani koja doprinosi zdravlju i pravilnom razvoju vaših
+                životinja.</p>
+            <p>Naš cilj je da poljoprivrednicima pružimo pouzdane proizvode, kvalitetnu uslugu i sve što im je potrebno
+                za
+                uspešno gazdinstvo.</p>
+            <p>Verujemo da je kvalitetna ishrana temelj zdravih životinja i uspešne proizvodnje.</p>
+            <p>Zato pažljivo biramo proizvode prilagođene različitim potrebama vašeg gazdinstva.</p>
+            <p>Zlatno Zrno, kvalitet za zdravije životinje i uspešnije gazdinstvo.</p>
+        </div>
+        <img src="./img/canvas.png" alt="partner" class="about-partner">
+        <div class="about-footer">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d725.4854490582535!2d22.03173926965797!3d43.33640699819502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDPCsDIwJzExLjEiTiAyMsKwMDEnNTYuNiJF!5e0!3m2!1sen!2sus!4v1795958403185!5m2!1sen!2sus"
+                allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                title="Lokacija"></iframe>
+
+            <div class="social">
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                        <path d="m10 15 5-3-5-3z" />
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
     </dialog>
 
     <script src="https://unpkg.com/lucide@latest"></script>
