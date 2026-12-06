@@ -118,8 +118,8 @@ document.addEventListener("click", (e) => {
 
   const card = plus.closest(".card");
   const p = card.querySelectorAll("p");
-  const name = p[0].textContent.replace(/\s+/g, " ").trim();
-  const price = parseInt(p[1].textContent.replace(/\D/g, ""), 10);
+  const name = card.dataset.name || p[0].textContent.replace(/\s+/g, " ").trim();
+  const price = card.dataset.price ? Number(card.dataset.price) : parseInt(p[1].textContent.replace(/\D/g, ""), 10);
   const img = card.querySelector("img").getAttribute("src");
 
   const postojeci = korpa.find((it) => it.name === name);
