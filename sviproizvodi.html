@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Imprima&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="shortcut icon" href="./img/logo1.png" type="image/x-icon">
+    <title>Zlatno Zrno</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="./img/logo1.png" alt="logo">
+        </div>
+        <div class="ime">
+            <h4>Zlatno Zrno</h4>
+            <p>Stočna hrana</p>
+        </div>
+        <div class="login">
+            <i data-lucide="user-round"></i>
+            <a href="#" data-open="login-modal">Uloguj se</a>
+            <p>/</p>
+            <a href="#" data-open="signup-modal">Registruj se</a>
+            <a href="#" class="cart" data-open="cart-dialog">
+                <i data-lucide="shopping-cart"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+    <nav>
+        <a href="./index.html">Početna</a>
+        <a href="./index.html" class="active">Proizvodi</a>
+        <a href="#">Kategorije</a>
+        <a href="#">Dobavljači</a>
+        <a href="./kontakt.html">Kontakt</a>
+    </nav>
+
+    <section class="proizvodi-hero">
+        <h1>Svi Proizvodi</h1>
+    </section>
+
+    <section class="katalog">
+        <aside class="pleft">
+            <div class="pcard">
+                <h4>Kategorije</h4>
+                <label class="opcija"><input type="radio" name="kategorija" value="goveda"> Goveda</label>
+                <label class="opcija"><input type="radio" name="kategorija" value="svinje"> Svinje</label>
+                <label class="opcija"><input type="radio" name="kategorija" value="perad"> Perad</label>
+                <label class="opcija"><input type="radio" name="kategorija" value="ovce"> Ovce / Koze</label>
+            </div>
+
+            <div class="pcard">
+                <h4>Proizvođači</h4>
+                <label class="opcija"><input type="radio" name="proizvodjac" value="De-Heus"> De-Heus</label>
+                <label class="opcija"><input type="radio" name="proizvodjac" value="Bimal"> Bimal</label>
+                <label class="opcija"><input type="radio" name="proizvodjac" value="Pionir"> Pionir</label>
+                <label class="opcija"><input type="radio" name="proizvodjac" value="Cargill"> Cargill</label>
+                <label class="opcija"><input type="radio" name="proizvodjac" value="Agrimatico"> Agrimatico</label>
+            </div>
+
+            <div class="pcard">
+                <h4>Cena</h4>
+                <div class="cena-polja">
+                    <label class="cpolje"><span>Od</span><input type="number" id="cena-od" min="0" max="2000"
+                            value="0"><span>RSD</span></label>
+                    <label class="cpolje"><span>Do</span><input type="number" id="cena-do" min="0" max="2000"
+                            value="2000"><span>RSD</span></label>
+                </div>
+
+                <button type="button" class="reset-btn" id="reset-filteri">Obriši sve filtere</button>
+
+                <div class="slider">
+                    <div class="slider-track"></div>
+                    <div class="slider-fill" id="slider-fill"></div>
+                    <input type="range" id="range-od" min="0" max="2000" step="10" value="0">
+                    <input type="range" id="range-do" min="0" max="2000" step="10" value="2000">
+                </div>
+            </div>
+        </aside>
+
+        <div class="pright">
+            <div class="aktivni" id="aktivni"></div>
+            <div class="pgrid" id="pgrid"></div>
+            <div class="pager" id="pager"></div>
+        </div>
+    </section>
+
+    <section class="partner">
+        <h3>
+            Naši Dobavljači
+        </h3>
+        <img src="./img/partner1.png" alt="partner 1">
+        <img src="./img/partner2.jfif" alt="partner 2">
+        <img src="./img/partner3.png" alt="partner 3">
+        <img src="./img/partner4.png" alt="partner 4">
+        <img src="./img/partner5.png" alt="partner 5">
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Zlatno Zrno. Sva prava zadržana</p>
+    </footer>
+
+    <dialog id="login-modal" class="modal">
+        <button class="modal-close" data-close aria-label="Zatvori"><i data-lucide="x"></i></button>
+        <div class="modal-head">
+            <img src="./img/logo1.png" alt="logo">
+            <h3>Log in</h3>
+        </div>
+        <form>
+            <div class="polje">
+                <i data-lucide="mail"></i>
+                <input type="email" placeholder="e-mail" required>
+            </div>
+            <div class="polje">
+                <i data-lucide="lock"></i>
+                <input type="password" placeholder="password" required>
+                <button type="button" class="oko" aria-label="Prikaži lozinku"><i data-lucide="eye-off"></i></button>
+            </div>
+            <button type="submit" class="modal-btn">Nastavi</button>
+        </form>
+    </dialog>
+
+    <dialog id="signup-modal" class="modal">
+        <button class="modal-close" data-close aria-label="Zatvori"><i data-lucide="x"></i></button>
+        <div class="modal-head">
+            <img src="./img/logo1.png" alt="logo">
+            <h3>Sign Up</h3>
+        </div>
+        <form>
+            <div class="polje">
+                <i data-lucide="user-round"></i>
+                <input type="text" placeholder="ime" required>
+            </div>
+            <div class="polje">
+                <i data-lucide="user-round"></i>
+                <input type="text" placeholder="prezime" required>
+            </div>
+            <div class="polje">
+                <i data-lucide="mail"></i>
+                <input type="email" placeholder="e-mail" required>
+            </div>
+            <div class="polje">
+                <i data-lucide="lock"></i>
+                <input type="password" placeholder="password" required>
+                <button type="button" class="oko" aria-label="Prikaži lozinku"><i data-lucide="eye-off"></i></button>
+            </div>
+            <div class="polje">
+                <i data-lucide="phone"></i>
+                <input type="tel" placeholder="telefon" required>
+            </div>
+            <button type="submit" class="modal-btn">Nastavi</button>
+        </form>
+    </dialog>
+
+    <dialog id="cart-dialog">
+        <div class="cart-head">
+            <h3>Korpa</h3>
+            <span id="cart-count">0</span>
+        </div>
+        <div class="cart-box">
+            <div id="cart-items"></div>
+            <p class="cart-total">Ukupna cena : <span id="cart-total">0 RSD</span></p>
+        </div>
+        <button type="button" class="cart-clear">Isprazni</button>
+    </dialog>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="./scripts.js"></script>
+    <script src="./proizvodi.js"></script>
+</body>
+
+</html>
