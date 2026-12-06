@@ -18,11 +18,12 @@ function reset() {
   start();
 }
 
-document.querySelector(".prev").addEventListener("click", () => { show(current - 1); reset(); });
-document.querySelector(".next").addEventListener("click", () => { show(current + 1); reset(); });
-dots.forEach((d, n) => d.addEventListener("click", () => { show(n); reset(); }));
-
-start();
+if (slides.length) {
+  document.querySelector(".prev").addEventListener("click", () => { show(current - 1); reset(); });
+  document.querySelector(".next").addEventListener("click", () => { show(current + 1); reset(); });
+  dots.forEach((d, n) => d.addEventListener("click", () => { show(n); reset(); }));
+  start();
+}
 
 document.querySelectorAll("[data-open]").forEach((el) => {
   el.addEventListener("click", (e) => {
@@ -51,10 +52,26 @@ document.querySelectorAll(".oko").forEach((btn) => {
   });
 });
 
+function zatvoriKlikomVan(dialog) {
+  if (!dialog) return;
+  dialog.addEventListener("click", (e) => {
+    const r = dialog.getBoundingClientRect();
+    const unutra = e.clientX >= r.left && e.clientX <= r.right &&
+                   e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!unutra) dialog.close();
+  });
+}
+
 const cartDialog = document.getElementById("cart-dialog");
+const aboutDialog = document.getElementById("about-dialog");
+
+zatvoriKlikomVan(cartDialog);
+zatvoriKlikomVan(aboutDialog);
+
 const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
+const cartBadge = document.getElementById("cart-badge");
 
 let korpa = [];
 try {
@@ -70,7 +87,7 @@ function formatCena(n) {
 function sacuvaj() {
   try {
     localStorage.setItem("korpa", JSON.stringify(korpa));
-  } catch (e) { }
+  } catch (e) {}
 }
 
 function prikazi() {
@@ -90,7 +107,7 @@ function prikazi() {
 
   const ukupno = korpa.reduce((s, it) => s + it.qty, 0);
   cartCount.textContent = ukupno;
-  document.getElementById("cart-badge").textContent = ukupno;
+  cartBadge.textContent = ukupno;
   cartTotal.textContent = formatCena(korpa.reduce((s, it) => s + it.price * it.qty, 0));
   lucide.createIcons();
 }
@@ -135,24 +152,8 @@ document.querySelector(".cart-clear").addEventListener("click", () => {
   prikazi();
 });
 
-cartDialog.addEventListener("click", (e) => {
-  const r = cartDialog.getBoundingClientRect();
-  const unutra = e.clientX >= r.left && e.clientX <= r.right &&
-    e.clientY >= r.top && e.clientY <= r.bottom;
-  if (!unutra) cartDialog.close();
-});
-
-prikazi();
-
 document.addEventListener("dragstart", (e) => {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
 
-const aboutDialog = document.getElementById("about-dialog");
-
-aboutDialog.addEventListener("click", (e) => {
-  const r = aboutDialog.getBoundingClientRect();
-  const unutra = e.clientX >= r.left && e.clientX <= r.right &&
-    e.clientY >= r.top && e.clientY <= r.bottom;
-  if (!unutra) aboutDialog.close();
-});
+prikazi();
