@@ -35,18 +35,31 @@
     </header>
     <nav>
         <a href="./index.html">Početna</a>
-        <a href="./index.html" class="active">Proizvodi</a>
-        <a href="#">Kategorije</a>
+        <a href="./sviproizvodi.html" class="active">Proizvodi</a>
+        <a href="./kategorije.html">Kategorije</a>
         <a href="#">Dobavljači</a>
         <a href="./kontakt.html">Kontakt</a>
     </nav>
 
     <section class="proizvodi-hero">
-        <h1>Svi Proizvodi</h1>
+        <h1 id="naslov">Svi Proizvodi</h1>
     </section>
 
     <section class="katalog">
         <aside class="pleft">
+            <div class="pcard">
+                <h4>Tip</h4>
+                <label class="opcija"><input type="radio" name="tip" value="hrana"> Hrana</label>
+                <label class="opcija"><input type="radio" name="tip" value="nega"> Nega</label>
+                <label class="opcija"><input type="radio" name="tip" value="mehanizacija"> Mehanizacija</label>
+                <label class="opcija"><input type="radio" name="tip" value="alati"> Alati</label>
+            </div>
+
+            <div class="pcard" id="pod-kartica" hidden>
+                <h4>Podkategorija</h4>
+                <div id="lista-pod"></div>
+            </div>
+
             <div class="pcard">
                 <h4>Kategorije</h4>
                 <label class="opcija"><input type="radio" name="kategorija" value="goveda"> Goveda</label>
@@ -57,30 +70,26 @@
 
             <div class="pcard">
                 <h4>Proizvođači</h4>
-                <label class="opcija"><input type="radio" name="proizvodjac" value="De-Heus"> De-Heus</label>
-                <label class="opcija"><input type="radio" name="proizvodjac" value="Bimal"> Bimal</label>
-                <label class="opcija"><input type="radio" name="proizvodjac" value="Pionir"> Pionir</label>
-                <label class="opcija"><input type="radio" name="proizvodjac" value="Cargill"> Cargill</label>
-                <label class="opcija"><input type="radio" name="proizvodjac" value="Agrimatico"> Agrimatico</label>
+                <div id="lista-proizvodjaca"></div>
             </div>
 
             <div class="pcard">
                 <h4>Cena</h4>
                 <div class="cena-polja">
-                    <label class="cpolje"><span>Od</span><input type="number" id="cena-od" min="0" max="2000"
+                    <label class="cpolje"><span>Od</span><input type="number" id="cena-od" min="0" max="170000"
                             value="0"><span>RSD</span></label>
-                    <label class="cpolje"><span>Do</span><input type="number" id="cena-do" min="0" max="2000"
-                            value="2000"><span>RSD</span></label>
+                    <label class="cpolje"><span>Do</span><input type="number" id="cena-do" min="0" max="170000"
+                            value="170000"><span>RSD</span></label>
                 </div>
-
-                <button type="button" class="reset-btn" id="reset-filteri">Obriši sve filtere</button>
 
                 <div class="slider">
                     <div class="slider-track"></div>
                     <div class="slider-fill" id="slider-fill"></div>
-                    <input type="range" id="range-od" min="0" max="2000" step="10" value="0">
-                    <input type="range" id="range-do" min="0" max="2000" step="10" value="2000">
+                    <input type="range" id="range-od" min="0" max="170000" step="500" value="0">
+                    <input type="range" id="range-do" min="0" max="170000" step="500" value="170000">
                 </div>
+
+                <button type="button" class="reset-btn" id="reset-filteri">Obriši sve filtere</button>
             </div>
         </aside>
 
@@ -110,7 +119,7 @@
         <button class="modal-close" data-close aria-label="Zatvori"><i data-lucide="x"></i></button>
         <div class="modal-head">
             <img src="./img/logo1.png" alt="logo">
-            <h3>Log in</h3>
+            <h3>Uloguj se</h3>
         </div>
         <form>
             <div class="polje">
@@ -119,8 +128,7 @@
             </div>
             <div class="polje">
                 <i data-lucide="lock"></i>
-                <input type="password" placeholder="password" required>
-                <button type="button" class="oko" aria-label="Prikaži lozinku"><i data-lucide="eye-off"></i></button>
+                <input type="password" placeholder="lozinka" required>
             </div>
             <button type="submit" class="modal-btn">Nastavi</button>
         </form>
@@ -130,7 +138,7 @@
         <button class="modal-close" data-close aria-label="Zatvori"><i data-lucide="x"></i></button>
         <div class="modal-head">
             <img src="./img/logo1.png" alt="logo">
-            <h3>Sign Up</h3>
+            <h3>Registruj se</h3>
         </div>
         <form>
             <div class="polje">
@@ -147,8 +155,7 @@
             </div>
             <div class="polje">
                 <i data-lucide="lock"></i>
-                <input type="password" placeholder="password" required>
-                <button type="button" class="oko" aria-label="Prikaži lozinku"><i data-lucide="eye-off"></i></button>
+                <input type="password" placeholder="lozinka" required>
             </div>
             <div class="polje">
                 <i data-lucide="phone"></i>

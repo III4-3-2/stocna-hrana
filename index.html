@@ -37,7 +37,7 @@
     <nav>
         <a href="./index.html" class="active">Početna</a>
         <a href="./sviproizvodi.html">Proizvodi</a>
-        <a href="#">Kategorije</a>
+        <a href="./kategorije.html">Kategorije</a>
         <a href="#">Dobavljači</a>
         <a href="./kontakt.html">Kontakt</a>
     </nav>
@@ -67,11 +67,12 @@
         </div>
     </section>
 
-        <section class="bestseller">
+    <section class="bestseller">
         <h3>
             Najprodavanije
         </h3>
-        <div class="card" data-name="Peletirana stočna hrana za goveda (25kg) – De-Heus" data-price="1450">
+        <a href="./proizvod.html?id=hrana-goveda&proizvodjac=De-Heus" class="card"
+            data-name="Peletirana stočna hrana za goveda (25kg) – De-Heus" data-price="1450">
             <img src="./img/koncentrat govedina.jpg" alt="koncentrat govedina">
             <p>
                 Peletirana stočna hrana za goveda (25kg)
@@ -81,8 +82,9 @@
                 1,450 RSD
             </p>
             <i data-lucide="plus" class="plus"></i>
-        </div>
-        <div class="card" data-name="Kukuruz (25kg) – Cargill" data-price="1200">
+        </a>
+        <a href="./proizvod.html?id=kukuruz&proizvodjac=Cargill" class="card" data-name="Kukuruz (25kg) – Cargill"
+            data-price="1200">
             <img src="./img/kukuruz.webp" alt="kukuruzi">
             <p>
                 Kukuruz (25kg)
@@ -92,8 +94,9 @@
                 1,200 RSD
             </p>
             <i data-lucide="plus" class="plus"></i>
-        </div>
-        <div class="card" data-name="Smeša za svinje (25kg) – De-Heus" data-price="1350">
+        </a>
+        <a href="./proizvod.html?id=smesa-svinje&proizvodjac=De-Heus" class="card"
+            data-name="Smeša za svinje (25kg) – De-Heus" data-price="1350">
             <img src="./img/koncentrat.webp" alt="koncentrat svinja">
             <p>
                 Smeša za svinje (25kg)
@@ -103,8 +106,9 @@
                 1,350 RSD
             </p>
             <i data-lucide="plus" class="plus"></i>
-        </div>
-        <div class="card" data-name="Seno (Bala od 20kg) – Sa domaćih farmi" data-price="890">
+        </a>
+        <a href="./proizvod.html?id=seno&proizvodjac=Sa%20doma%C4%87ih%20farmi" class="card"
+            data-name="Seno (Bala od 20kg) – Sa domaćih farmi" data-price="890">
             <img src="./img/seno.jpg" alt="seno">
             <p>
                 Seno (Bala od 20kg)
@@ -114,7 +118,7 @@
                 890 RSD
             </p>
             <i data-lucide="plus" class="plus"></i>
-        </div>
+        </a>
     </section>
 
     <section class="about">
@@ -140,24 +144,24 @@
         </div>
     </section>
 
-    <section class="category">
+        <section class="category">
         <h3>Kategorije</h3>
-        <div class="ccard">
-            <img src="./img/KRAVA1.png" alt="KRAVA1">
-            <h4>Goveda</h4>
-        </div>
-        <div class="ccard">
-            <img src="./img/SVINJA1.png" alt="SVINJA1">
-            <h4>Svinja</h4>
-        </div>
-        <div class="ccard">
-            <img src="./img/kokoska1.png" alt="kokoska1">
-            <h4>Perad</h4>
-        </div>
-        <div class="ccard">
-            <img src="./img/OVCA1.png" alt="OVCA1">
-            <h4>Ovce i koze</h4>
-        </div>
+        <a href="./sviproizvodi.html?tip=hrana" class="ccard">
+            <img src="./img/hranaplaceholder.jpg" alt="hrana">
+            <h4>Hrana</h4>
+        </a>
+        <a href="./sviproizvodi.html?tip=nega" class="ccard">
+            <img src="./img/negaplaceholder.png" alt="nega">
+            <h4>Nega</h4>
+        </a>
+        <a href="./sviproizvodi.html?tip=mehanizacija" class="ccard">
+            <img src="./img/mehanizacijaplaceholder.png" alt="mehanizacija">
+            <h4>Mehanizacija</h4>
+        </a>
+        <a href="./sviproizvodi.html?tip=alati" class="ccard">
+            <img src="./img/alatiplaceholder.png" alt="alati">
+            <h4>Alati</h4>
+        </a>
     </section>
 
     <section class="partner">
