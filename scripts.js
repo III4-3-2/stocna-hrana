@@ -112,25 +112,29 @@ function prikazi() {
   lucide.createIcons();
 }
 
+function dodajUKorpu(name, price, img, qty = 1) {
+  const postojeci = korpa.find((it) => it.name === name && it.price === price);
+  if (postojeci) {
+    postojeci.qty += qty;
+  } else {
+    korpa.push({ name, price, img, qty });
+  }
+  sacuvaj();
+  prikazi();
+}
+
 document.addEventListener("click", (e) => {
   const plus = e.target.closest(".plus");
   if (!plus) return;
+  e.preventDefault();
 
-  const card = plus.closest(".card");
+  const card = plus.closest(".card, .scard");
   const p = card.querySelectorAll("p");
   const name = card.dataset.name || p[0].textContent.replace(/\s+/g, " ").trim();
   const price = card.dataset.price ? Number(card.dataset.price) : parseInt(p[1].textContent.replace(/\D/g, ""), 10);
   const img = card.querySelector("img").getAttribute("src");
 
-  const postojeci = korpa.find((it) => it.name === name);
-  if (postojeci) {
-    postojeci.qty++;
-  } else {
-    korpa.push({ name, price, img, qty: 1 });
-  }
-
-  sacuvaj();
-  prikazi();
+  dodajUKorpu(name, price, img);
 });
 
 cartItems.addEventListener("click", (e) => {

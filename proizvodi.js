@@ -19,6 +19,15 @@ const proizvodi = [
   { naziv: "Kukuruz (25kg)", proizvodjac: "Agrimatico", cena: 1650, img: "./img/kukuruz.webp", kat: ["svinje", "perad"] }
 ];
 
+const IDOVI = {
+  "Peletirana stočna hrana za goveda (25kg)": "hrana-goveda",
+  "Seno (Bala od 20kg)": "seno",
+  "Ječam (25kg)": "jecam",
+  "Smeša za svinje (25kg)": "smesa-svinje",
+  "Pšenica (25kg)": "psenica",
+  "Kukuruz (25kg)": "kukuruz"
+};
+
 const IMENA_KAT = { goveda: "Goveda", svinje: "Svinje", perad: "Perad", ovce: "Ovce / Koze" };
 const PO_STRANI = 9;
 const MAX_CENA = 2000;
@@ -74,13 +83,13 @@ function prikaziProizvode() {
 
   pgrid.innerHTML = deo.length
     ? deo.map((p) => `
-      <article class="card pitem" data-name="${p.naziv} – ${p.proizvodjac}" data-price="${p.cena}">
+      <a href="./proizvod.html?id=${IDOVI[p.naziv]}&proizvodjac=${encodeURIComponent(p.proizvodjac)}" class="card pitem" data-name="${p.naziv} – ${p.proizvodjac}" data-price="${p.cena}">
         <img src="${p.img}" alt="${p.naziv}">
         <p>${p.naziv}</p>
         <h5 class="proizvodjac">${p.proizvodjac}</h5>
         <p>${fmt(p.cena)}</p>
         <i data-lucide="plus" class="plus"></i>
-      </article>
+      </a>
     `).join("")
     : `<p class="prazno">Nema proizvoda za izabrane filtere.</p>`;
 
